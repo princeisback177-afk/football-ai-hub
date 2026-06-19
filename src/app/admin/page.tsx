@@ -1,12 +1,10 @@
 import React from 'react'
 import { createClient } from '@/utils/supabase/server'
 import SeedButton from './SeedButton'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card' // We will mock these classes if missing
 
 export default async function AdminDashboard() {
   const supabase = await createClient()
 
-  const { data: users, error: usersError } = await supabase.auth.admin.listUsers() || { data: { users: [] } }
   // Note: auth.admin requires service_role key. In a standard setup, you'd fetch from a public.profiles table.
 
   return (

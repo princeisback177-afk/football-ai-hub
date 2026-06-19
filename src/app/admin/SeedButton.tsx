@@ -22,7 +22,7 @@ export default function SeedButton() {
       } else {
         setMessage(data.error || 'Failed to seed.')
       }
-    } catch (err) {
+    } catch {
       setMessage('Network error.')
     } finally {
       setLoading(false)

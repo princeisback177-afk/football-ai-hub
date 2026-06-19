@@ -50,8 +50,8 @@ export async function POST() {
     }
 
     return NextResponse.json({ success: true, message: 'Database successfully seeded with mock data.' })
-  } catch (error: any) {
+  } catch (error) {
     console.error("Seed error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ error: (error as Error).message }, { status: 500 })
   }
 }
