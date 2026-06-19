@@ -78,10 +78,16 @@ export default function Navbar() {
                 )}
               </button>
               <Link
-                href="/predictions"
+                href="/login"
+                className="hidden lg:inline-flex items-center justify-center text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/signup"
                 className="hidden lg:inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/95 transition-all duration-300 shadow-md hover:shadow-lg glow-blue text-center"
               >
-                View Live Predictions
+                Sign Up
               </Link>
             </div>
           </div>
@@ -136,13 +142,20 @@ export default function Navbar() {
                   </Link>
                 );
               })}
-              <div className="pt-4 border-t border-border mt-4 px-3">
+              <div className="pt-4 border-t border-border mt-4 px-3 space-y-3">
                 <Link
-                  href="/predictions"
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full flex items-center justify-center rounded-lg border border-border bg-card/50 px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:bg-muted transition-all duration-300"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/signup"
                   onClick={() => setIsOpen(false)}
                   className="w-full flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-primary/95 transition-all duration-300"
                 >
-                  View Live Predictions
+                  Sign Up
                 </Link>
               </div>
             </div>

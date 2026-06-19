@@ -4,6 +4,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import LoadingScreen from "@/components/layout/LoadingScreen";
+import GradientMesh from "@/components/animations/GradientMesh";
 import { constructMetadata } from "@/utils/seo";
 
 const geistSans = Geist({
@@ -33,11 +35,15 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-grow transition-colors duration-300">
-            {children}
-          </main>
-          <Footer />
+          <LoadingScreen />
+          <GradientMesh />
+          <div className="relative z-10 flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-grow transition-colors duration-300 bg-transparent">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

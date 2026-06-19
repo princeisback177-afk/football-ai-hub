@@ -4,13 +4,18 @@ export interface MatchPrediction {
   leagueFlag: string;
   homeTeam: string;
   awayTeam: string;
-  homeLogo: string; // We can use placeholdered or styled letters
+  homeLogo: string; 
   awayLogo: string;
   date: string;
   time: string;
   status: "LIVE" | "UPCOMING" | "FINISHED";
   liveMinute?: number;
-  liveScore?: { home: number; away: number };
+  liveScore?: { 
+    home: number; 
+    away: number; 
+    possession?: { home: number; away: number };
+    shotsOnTarget?: { home: number; away: number };
+  };
   probabilities: {
     homeWin: number;
     draw: number;
@@ -52,13 +57,18 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     homeTeam: "Arsenal",
     awayTeam: "Chelsea",
-    homeLogo: "A",
-    awayLogo: "C",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
     date: "2026-06-19",
     time: "19:00",
     status: "LIVE",
     liveMinute: 62,
-    liveScore: { home: 1, away: 0 },
+    liveScore: { 
+      home: 1, 
+      away: 0,
+      possession: { home: 65, away: 35 },
+      shotsOnTarget: { home: 6, away: 2 }
+    },
     probabilities: {
       homeWin: 58,
       draw: 24,
@@ -84,8 +94,8 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🇪🇸",
     homeTeam: "Real Madrid",
     awayTeam: "Barcelona",
-    homeLogo: "RM",
-    awayLogo: "BAR",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
     date: "2026-06-20",
     time: "21:30",
     status: "UPCOMING",
@@ -114,8 +124,8 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🇪🇺",
     homeTeam: "Manchester City",
     awayTeam: "Bayern Munich",
-    homeLogo: "MC",
-    awayLogo: "FCB",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
     date: "2026-06-23",
     time: "20:00",
     status: "UPCOMING",
@@ -144,8 +154,8 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🇮🇹",
     homeTeam: "Inter Milan",
     awayTeam: "AC Milan",
-    homeLogo: "INT",
-    awayLogo: "ACM",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
     date: "2026-06-21",
     time: "18:45",
     status: "UPCOMING",
@@ -174,8 +184,8 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🇩🇪",
     homeTeam: "Borussia Dortmund",
     awayTeam: "Bayer Leverkusen",
-    homeLogo: "BVB",
-    awayLogo: "LEV",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
     date: "2026-06-20",
     time: "15:30",
     status: "UPCOMING",
@@ -204,8 +214,8 @@ export const mockPredictions: MatchPrediction[] = [
     leagueFlag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     homeTeam: "Liverpool",
     awayTeam: "Aston Villa",
-    homeLogo: "LIV",
-    awayLogo: "AV",
+    homeLogo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+    awayLogo: "https://upload.wikimedia.org/wikipedia/en/f/f9/Aston_Villa_FC_crest_%282016%29.svg",
     date: "2026-06-20",
     time: "16:00",
     status: "UPCOMING",
